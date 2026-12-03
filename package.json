@@ -1,0 +1,86 @@
+{
+  "name": "systemone",
+  "version": "0.2.0",
+  "description": "Fast, cheap System One decision (Snap) and grounded structured extraction (Sift) engine with subscription-first CLI workers (Antigravity, Kiro) and ILMU GLM-5.3-Flash / OpenAI / Anthropic API support.",
+  "license": "MIT",
+  "author": "Efye Ching <efyeching848@gmail.com>",
+  "homepage": "https://github.com/itzefyee/systemone",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itzefyee/systemone.git"
+  },
+  "bugs": {
+    "url": "https://github.com/itzefyee/systemone/issues"
+  },
+  "keywords": [
+    "system-one",
+    "llm",
+    "structured-extraction",
+    "classification",
+    "logprobs",
+    "calibration",
+    "mcp",
+    "agents",
+    "ilmu",
+    "glm-flash",
+    "kiro",
+    "antigravity"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/http.d.ts",
+      "import": "./dist/server/http.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/server.d.ts",
+      "import": "./dist/mcp/server.js"
+    }
+  },
+  "bin": {
+    "systemone": "./dist/cli.js"
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src tests examples scripts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test",
+    "prepack": "npm run build",
+    "demo": "tsx examples/ci-triage-demo.ts",
+    "eval:live": "tsx scripts/live-eval.ts",
+    "serve": "tsx src/cli.ts serve",
+    "mcp": "tsx src/cli.ts mcp"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@types/node": "^22.13.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
+    "vitest": "^3.0.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

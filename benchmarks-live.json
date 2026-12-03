@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-03T14:45:26.026Z",
+  "results": [
+    {
+      "preset": "agy-hydrogen",
+      "model": "gemini-4-hydrogen-low",
+      "snapColdMs": 7898,
+      "snapWarmMs": 3480,
+      "snapWarmCachedTokens": 12469,
+      "snapAccuracy": "3/3",
+      "siftMs": 6061,
+      "siftAccuracy": "6/6",
+      "siftNullHonesty": true,
+      "siftComputeExact": true,
+      "siftSpanGrounded": true,
+      "ciShrinkMs": 8920,
+      "ciCompressionPct": 83.2,
+      "ciExtractedPr": 4821,
+      "errors": []
+    },
+    {
+      "preset": "kiro-haiku",
+      "model": "claude-haiku-5.5",
+      "snapColdMs": 16557,
+      "snapWarmMs": 1930,
+      "snapWarmCachedTokens": 0,
+      "snapAccuracy": "3/3",
+      "siftMs": 8580,
+      "siftAccuracy": "6/6",
+      "siftNullHonesty": true,
+      "siftComputeExact": true,
+      "siftSpanGrounded": true,
+      "ciShrinkMs": 6342,
+      "ciCompressionPct": 83.2,
+      "ciExtractedPr": 4821,
+      "errors": []
+    }
+  ]
+}
