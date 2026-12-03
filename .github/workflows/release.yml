@@ -23,11 +23,15 @@ jobs:
       - name: Build npm tarball and portable archive
         run: |
           mkdir -p release-artifacts
-          TARBALL=$(npm pack --pack-destination release-artifacts | tail -n 1)
+          npm pack --pack-destination release-artifacts
           STAGE="release-artifacts/systemone-${GITHUB_REF_NAME}"
           mkdir -p "$STAGE"
-          cp -r dist package.json README.md LICENSE "$STAGE/"
+          cp -r dist package.json package-lock.json README.md LICENSE "$STAGE/"
           npm ci --omit=dev --prefix "$STAGE"
+          rm -f "$STAGE/package-lock.json"
+          printf '@echo off\r\nnode "%%~dp0dist\\cli.js" serve --port 3000 --prewarm %%*\r\n' > "$STAGE/start-workbench.cmd"
+          printf '#!/usr/bin/env sh\nexec node "$(dirname "$0")/dist/cli.js" serve --port 3000 --prewarm "$@"\n' > "$STAGE/start-workbench.sh"
+          chmod +x "$STAGE/start-workbench.sh"
           (cd release-artifacts && zip -rq "systemone-${GITHUB_REF_NAME}-portable.zip" "systemone-${GITHUB_REF_NAME}")
           rm -rf "$STAGE"
           (cd release-artifacts && sha256sum *.tgz *.zip > SHA256SUMS.txt)
